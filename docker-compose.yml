@@ -1,0 +1,22 @@
+#Un archivo de Docker-compose contiene servicios enumerados en un archivo yml
+services:
+  #Considerar indentación
+  #Nombre del servicio
+  angular-dev:
+    #Construye la imagen docker desde el Dockerfile ubicado en el directorio actual
+    build: .
+    #Nombre del contenedor
+    container_name: angular-dev
+    #Mapeo de puertos host:contenedor
+    ports:
+      - "4200:4200"
+    #Volumenes /app permite almacenar persistencia creando
+    volumes:
+      - .:/app
+      - /app/node_modules
+    #Desactivamos compartir Analytics con Google
+    environment:
+      - NG_CLI_ANALYTICS=false
+    #Habilita una terminal interactiva al contenedor, esto permite ejecutar ng new ng-app desde el host utilizando el CMD del Dockerfile
+    stdin_open: true
+    tty: true
